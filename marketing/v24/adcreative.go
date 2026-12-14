@@ -591,6 +591,17 @@ type AssetFeedSpec struct {
 	CallToActionTypes []string `json:"call_to_action_types,omitempty"`
 	// Optimization type: DEGREES_OF_FREEDOM (DOF) or ASSET_FEED_STANDARD or ASSET_CUSTOMIZATION
 	OptimizationType string `json:"optimization_type,omitempty"`
+	// Instagram upcoming events of a reminder ad
+	UpcomingEvents []AssetFeedSpecUpcomingEvent `json:"upcoming_events,omitempty"`
+}
+
+// AssetFeedSpecUpcomingEvent attaches an Instagram upcoming event to a reminder ad.
+// See https://developers.facebook.com/docs/marketing-api/guides/instagramads/reminder-ads
+type AssetFeedSpecUpcomingEvent struct {
+	EventID    string `json:"event_id,omitempty"`
+	EventTitle string `json:"event_title,omitempty"`
+	// Meta returns only the event ID on read, so the start time stays unset on a creative that was fetched.
+	StartTime *fb.Time `json:"start_time,omitempty"`
 }
 
 // AssetFeedSpecVideo represents a video asset in the asset feed

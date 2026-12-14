@@ -29,6 +29,7 @@ type Service struct {
 	Pages             *PageService
 	Posts             *PostService
 	Search            *SearchService
+	UpcomingEvents    *UpcomingEventService
 	Videos            *VideoService
 }
 
@@ -67,6 +68,7 @@ func NewWithClient(l log.Logger, c *fb.Client) (*Service, error) {
 		Pages:             &PageService{c},
 		Posts:             &PostService{c, fb.NewStatsContainer()},
 		Search:            &SearchService{c},
+		UpcomingEvents:    &UpcomingEventService{c},
 		Videos:            &VideoService{c},
 	}, nil
 }
